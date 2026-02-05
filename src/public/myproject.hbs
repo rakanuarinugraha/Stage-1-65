@@ -32,39 +32,39 @@
     <div class="background-card-myprojects">
         <h1 class="form-title">Add Project</h1>
 
-        <form onsubmit="addProject(event)">
+        <form method="POST" action="/myproject">
             <div class="form-group">
                 <label for="formGroupExampleInput">Project Name</label>
-                <input type="text" class="form-control" id="projectName" placeholder="">
+                <input type="text" class="form-control" id="projectName" placeholder="" name="projectName">
             </div>
 
             <div class="row">
                 <div class="col">
                     <label for="">Start Date</label>
-                    <input type="text" class="form-control" id="start-date" placeholder="">
+                    <input type="text" class="form-control" id="start-date" placeholder="" name="startDate">
                 </div>
                 <div class="col">
                     <label for="">Finish Date</label>
-                    <input type="text" class="form-control" id="finish-date" placeholder="">
+                    <input type="text" class="form-control" id="finish-date" placeholder="" name="finishDate">
                 </div>
             </div>
 
             <div>
                 <label class="checkboxText" for="checkboxText">Created With :</label>
                     <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="checkbox" id="checkboxHTML" value="HTML">
+                        <input class="form-check-input" type="checkbox" id="checkboxHTML" value="HTML" name="technologies">
                         <label class="form-check-label" for="inlineCheckbox1">HTML</label>
                     </div>
                     <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="checkbox" id="checkboxCSS" value="CSS">
+                        <input class="form-check-input" type="checkbox" id="checkboxCSS" value="CSS" name="technologies">
                         <label class="form-check-label" for="inlineCheckbox2">CSS</label>
                     </div>
                     <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="checkbox" id="checkboxJS" value="JavaScript">
+                        <input class="form-check-input" type="checkbox" id="checkboxJS" value="JavaScript" name="technologies">
                         <label class="form-check-label" for="inlineCheckbox1">Javascript</label>
                     </div>
                     <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="checkbox" id="checkboxNodeJS" value="NodeJS">
+                        <input class="form-check-input" type="checkbox" id="checkboxNodeJS" value="NodeJS" name="technologies">
                         <label class="form-check-label" for="inlineCheckbox2">NodeJS</label>
                     </div>
             </div>
@@ -80,7 +80,7 @@
 
             <div class="form-group">
                 <label for="exampleFormControlTextarea1">Description</label>
-                <textarea class="form-control" id="descriptionTextArea" rows="5"></textarea>
+                <textarea class="form-control" id="descriptionTextArea" name="description" rows="5"></textarea>
             </div>
             <div class="button-form">
                 <input class="btn btn-dark rounded-pill px-4" type="submit" value="Submit">
@@ -90,9 +90,29 @@
 
     <div class="project-section">
         <h2>My Projects</h2>
-        <div id="projectList" class="project-list"></div>
+        <div id="projectList"></div>
+        <div class="project-list d-flex flex-wrap">
+        {{#each projects}}
+            <div class="card m-3" style="width: 18rem;">
+            <img src="{{this.image}}" class="card-img-top">
+
+                <div class="card-body">
+                    <h5 class="card-title">{{this.name}}</h5>
+
+                    <p class="card-text">
+                    {{this.description}}
+                    </p>
+
+                    <a href="/detailproject/{{@index}}"
+                    class="btn btn-primary btn-sm">
+                    Detail Project
+                    </a>
+                </div>
+            </div>
+        {{/each}}
+    </div>
     </div>
 
-    <script src="../assets/js/script.js"></script>
+    {{!-- <script src="../assets/js/script.js"></script> --}}
   </body>
 </html>

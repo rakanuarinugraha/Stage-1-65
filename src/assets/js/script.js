@@ -74,7 +74,7 @@ function renderProjects(data) {
                             ${techHTML}
                         </div>
 
-                        <a href="detailproject.html?id=${index}"
+                        <a href="/detailproject/${index}"
                            class="btn btn-primary btn-sm">
                             Detail Project
                         </a>

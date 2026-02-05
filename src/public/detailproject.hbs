@@ -11,25 +11,33 @@
 <body>
 
     <div class="detail-project">
-        <h1 class="detail-title" id="projectTitle"></h1>
+        <h1 class="detail-title" id="projectTitle">
+            {{project.name}}
+        </h1>
 
         <div class="detail-header">
-            <img id="projectImage" class="detail-image" alt="project image">
+            <img src="{{project.image}}" class="detail-image" alt="project image">
 
             <div class="detail-info">
                 <p>
                     <strong>Duration :</strong>
-                    <span id="projectDuration"></span>
+                    {{project.startDate}} - {{project.finishDate}}
                 </p>
 
                 <p><strong>Created With :</strong></p>
-                <div class="detail-tech" id="projectTech"></div>
+                <div class="detail-tech" id="projectTech">
+                    {{#each project.technologies}}
+                        <span class="badge bg-dark me-1">{{this}}</span>
+                    {{/each}}
+                </div>
             </div>
         </div>
 
         <div class="detail-description">
             
-            <p id="projectDescription"></p>
+            <p>
+                {{project.description}}
+            </p>
         </div>
     </div>
 
@@ -37,6 +45,6 @@
         <a href="/myproject">← Back to My Projects</a>
     </div>
 
-    <script src="../assets/js/detailproject.js"></script>
+    {{!-- <script src="../assets/js/detailproject.js"></script> --}}
 </body>
 </html>
