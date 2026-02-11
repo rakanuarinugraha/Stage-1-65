@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Edit Project</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+  </head>
+  <body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <a class="navbar-brand" href="/home">DUMBWAYS</a>
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link" href="/home">Home</a>
+                </li>
+                <li class="nav-item active">
+                    <a class="nav-link" href="/myproject">My Projects</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/contactme">Contact Me</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="background-card-myprojects">
+        <h1 class="form-title">Edit Project</h1>
+
+        <form method="POST" action="/editproject/{{project.id}}" enctype="multipart/form-data">
+            <div class="form-group">
+                <label>Project Name</label>
+                <input
+                    type="text"
+                    class="form-control"
+                    name="projectName"
+                    value="{{project.name}}"
+                >
+            </div>
+
+            <div class="row">
+                <div class="col">
+                    <label>Start Date</label>
+                    <input
+                        type="date"
+                        class="form-control"
+                        name="startDate"
+                        value="{{project.startDate}}"
+                    >
+                </div>
+                <div class="col">
+                    <label>Finish Date</label>
+                    <input
+                        type="date"
+                        class="form-control"
+                        name="finishDate"
+                        value="{{project.finishDate}}"
+                    >
+                </div>
+            </div>
+
+            <div>
+                <label class="checkboxText">Created With :</label>
+
+                <div class="form-check form-check-inline">
+                    <input type="checkbox" value="html" name="technologies">
+                    <label class="form-check-label">HTML</label>
+                </div>
+
+                <div class="form-check form-check-inline">
+                    <input type="checkbox" value="css" name="technologies">
+                    <label class="form-check-label">CSS</label>
+                </div>
+
+                <div class="form-check form-check-inline">
+                    <input type="checkbox" value="javascript" name="technologies">
+                    <label class="form-check-label">Javascript</label>
+                </div>
+
+                <div class="form-check form-check-inline">
+                    <input type="checkbox" value="nodejs" name="technologies">
+                    <label class="form-check-label">NodeJS</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Upload Image</label>
+
+                {{#if project.image}}
+                    <small class="text-muted">Current image:</small><br>
+                    <img
+                        src="{{project.image}}"
+                        style="width:120px;border-radius:8px;margin-top:6px;"
+                        alt="current project image"
+                    >
+                {{/if}}
+                
+                <div class="file-wrapper">
+                    <input type="file" class="file-input" id="customFile" name="image">
+                    <span class="browse-btn">Browse</span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Description</label>
+                <textarea
+                    class="form-control"
+                    name="description"
+                    rows="5"
+                >{{project.description}}</textarea>
+            </div>
+
+            <div class="button-form">
+                <button type="submit" class="btn btn-dark rounded-pill px-4">
+                    Update Project
+                </button>
+            </div>
+        </form>
+    </div>
+
+  </body>
+</html>
