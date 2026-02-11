@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Detail Project</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+    <div class="detail-project">
+        <h1 class="detail-title" id="projectTitle">
+            {{project.name}}
+        </h1>
+
+        <div class="detail-header">
+            <img src="{{project.image}}" class="detail-image" alt="project image">
+
+            <div class="detail-info">
+                <p>
+                    <strong>Duration :</strong>
+                    {{project.startDate}} - {{project.finishDate}}
+                </p>
+
+                <p><strong>Created With :</strong></p>
+                <div class="detail-tech" id="projectTech">
+                    {{#each project.technologies}}
+                        <span class="badge bg-dark me-1">{{this}}</span>
+                    {{/each}}
+                </div>
+            </div>
+        </div>
+
+        <div class="detail-description">
+            
+            <p>
+                {{project.description}}
+            </p>
+        </div>
+    </div>
+
+    <div class="backto-project">
+        <a href="/myproject">← Back to My Projects</a>
+    </div>
+
+    {{!-- <script src="../assets/js/detailproject.js"></script> --}}
+</body>
+</html>
