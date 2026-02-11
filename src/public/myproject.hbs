@@ -32,7 +32,7 @@
     <div class="background-card-myprojects">
         <h1 class="form-title">Add Project</h1>
 
-        <form method="POST" action="/myproject">
+        <form method="POST" action="/myproject" enctype="multipart/form-data">
             <div class="form-group">
                 <label for="formGroupExampleInput">Project Name</label>
                 <input type="text" class="form-control" id="projectName" placeholder="" name="projectName">
@@ -41,30 +41,30 @@
             <div class="row">
                 <div class="col">
                     <label for="">Start Date</label>
-                    <input type="text" class="form-control" id="start-date" placeholder="" name="startDate">
+                    <input type="date" class="form-control" id="start-date" placeholder="" name="startDate">
                 </div>
                 <div class="col">
                     <label for="">Finish Date</label>
-                    <input type="text" class="form-control" id="finish-date" placeholder="" name="finishDate">
+                    <input type="date" class="form-control" id="finish-date" placeholder="" name="finishDate">
                 </div>
             </div>
 
             <div>
                 <label class="checkboxText" for="checkboxText">Created With :</label>
                     <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="checkbox" id="checkboxHTML" value="HTML" name="technologies">
+                        <input class="form-check-input" type="checkbox" id="checkboxHTML" value="html" name="technologies">
                         <label class="form-check-label" for="inlineCheckbox1">HTML</label>
                     </div>
                     <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="checkbox" id="checkboxCSS" value="CSS" name="technologies">
+                        <input class="form-check-input" type="checkbox" id="checkboxCSS" value="css" name="technologies">
                         <label class="form-check-label" for="inlineCheckbox2">CSS</label>
                     </div>
                     <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="checkbox" id="checkboxJS" value="JavaScript" name="technologies">
+                        <input class="form-check-input" type="checkbox" id="checkboxJS" value="javascript" name="technologies">
                         <label class="form-check-label" for="inlineCheckbox1">Javascript</label>
                     </div>
                     <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="checkbox" id="checkboxNodeJS" value="NodeJS" name="technologies">
+                        <input class="form-check-input" type="checkbox" id="checkboxNodeJS" value="nodejs" name="technologies">
                         <label class="form-check-label" for="inlineCheckbox2">NodeJS</label>
                     </div>
             </div>
@@ -73,7 +73,7 @@
                 <label>Upload Image</label>
 
                 <div class="file-wrapper">
-                    <input type="file" class="file-input" id="customFile">
+                    <input type="file" class="file-input" id="customFile" name="image">
                     <span class="browse-btn">Browse</span>
                 </div>
             </div>
@@ -103,11 +103,11 @@
                     {{this.description}}
                     </p>
 
-                    <a href="/detailproject/{{@index}}" class="btn btn-primary btn-sm">Detail</a>
+                    <a href="/detailproject/{{this.id}}" class="btn btn-primary btn-sm">Detail</a>
 
-                    <a href="/editproject/{{@index}}" class="btn btn-warning btn-sm">Edit</a>
+                    <a href="/editproject/{{this.id}}" class="btn btn-warning btn-sm">Edit</a>
 
-                    <form action="/deleteproject/{{@index}}" method="POST" style="display:inline;">
+                    <form action="/deleteproject/{{this.id}}" method="POST" style="display:inline;">
                         <button type="submit" class="btn btn-danger btn-sm">Delete</button>
                     </form>
                 </div>

@@ -30,7 +30,7 @@
     <div class="background-card-myprojects">
         <h1 class="form-title">Edit Project</h1>
 
-        <form method="POST" action="/editproject/{{id}}">
+        <form method="POST" action="/editproject/{{project.id}}" enctype="multipart/form-data">
             <div class="form-group">
                 <label>Project Name</label>
                 <input
@@ -57,7 +57,7 @@
                         type="date"
                         class="form-control"
                         name="finishDate"
-                        value="{{project.endDate}}"
+                        value="{{project.finishDate}}"
                     >
                 </div>
             </div>
@@ -66,23 +66,41 @@
                 <label class="checkboxText">Created With :</label>
 
                 <div class="form-check form-check-inline">
-                    <input type="checkbox" value="HTML" name="technologies">
+                    <input type="checkbox" value="html" name="technologies">
                     <label class="form-check-label">HTML</label>
                 </div>
 
                 <div class="form-check form-check-inline">
-                    <input type="checkbox" value="CSS" name="technologies">
+                    <input type="checkbox" value="css" name="technologies">
                     <label class="form-check-label">CSS</label>
                 </div>
 
                 <div class="form-check form-check-inline">
-                    <input type="checkbox" value="JavaScript" name="technologies">
+                    <input type="checkbox" value="javascript" name="technologies">
                     <label class="form-check-label">Javascript</label>
                 </div>
 
                 <div class="form-check form-check-inline">
-                    <input type="checkbox" value="NodeJS" name="technologies">
+                    <input type="checkbox" value="nodejs" name="technologies">
                     <label class="form-check-label">NodeJS</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Upload Image</label>
+
+                {{#if project.image}}
+                    <small class="text-muted">Current image:</small><br>
+                    <img
+                        src="{{project.image}}"
+                        style="width:120px;border-radius:8px;margin-top:6px;"
+                        alt="current project image"
+                    >
+                {{/if}}
+                
+                <div class="file-wrapper">
+                    <input type="file" class="file-input" id="customFile" name="image">
+                    <span class="browse-btn">Browse</span>
                 </div>
             </div>
 
